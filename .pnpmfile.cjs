@@ -1,8 +1,16 @@
+/**@import { LockfileObject as Lockfile } from "@pnpm/lockfile.types" */
+/**@import { PackageManifest as Package } from "@pnpm/types" */
 // @ts-check
-/**@import { type PackageManifest } from "@pnpm/types" */
 
 /**
- * @param { PackageManifest } pkg
+ * @template T
+ * @param { T } x
+ */
+const $ = (x) => /**@type { NonNullable<T> } */ (x)
+
+/**
+ * @param   { Package } pkg
+ * @returns { Package }
  */
 function readPackage(pkg) {
 	const dep = pkg.dependencies
@@ -22,4 +30,20 @@ function readPackage(pkg) {
 	return pkg
 }
 
-module.exports = { hooks: { readPackage } }
+/**
+ * @param   { Lockfile } lockfile
+ * @returns { Lockfile }
+ */
+function afterAllResolved(lockfile) {
+	const pkg = /**@type { Map<string, string[]> } */ (new Map())
+	for (const x in lockfile.packages) {
+		const i = x.indexOf(`@`, 1)
+		const [k, v] = [x.slice(0, i), [x.slice(i + 1)]]
+		pkg.set(k, pkg.has(k) ? $(pkg.get(k)).concat(v).sort() : v)
+	}
+	const vec = [...pkg.entries()].filter(([k, v]) => v.length > 1)
+	vec.sort().map((x) => console.log(x)) && console.log()
+	return lockfile
+}
+
+module.exports = { hooks: { readPackage, afterAllResolved } }

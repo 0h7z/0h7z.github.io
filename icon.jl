@@ -12,11 +12,11 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-using Downloads: download
 using Exts
 using JSON5: json
 
-const conststr((k, v)::Pair) = "export const $k = $(quotestr(v))\n"
+const conststr((k, v)::Pair) = "export const $(rpad(k, 2^5)) = $(quotestr(v))\n"
+const download(src::String, dst::String) = run(`curl -LR $src -fo $dst`)
 const quotestr(s::AbstractString) = '`' * escape_string(s, '`') * '`'
 const reserved(s::AbstractString) = replace(s, r"^(package)$" => s"\1$")
 

@@ -64,9 +64,16 @@
 
 ::: details JuliaCollections {open}
 +	[OrderedCollections.jl](https://github.com/JuliaCollections/OrderedCollections.jl/issues?q=author:Heptazhou%20OR%20commenter:Heptazhou)
-	<!-- Julia implementation of associative containers that preserve insertion order -->
+	Julia implementation of associative containers that preserve insertion order
 	-	[#120](https://github.com/JuliaCollections/OrderedCollections.jl/pull/120)
 		Fix `rehash!(::OrderedDict)`
+:::
+
+::: details JuliaData {open hidden}
++	[DataFrames.jl](https://github.com/JuliaData/DataFrames.jl/issues?q=author:Heptazhou%20OR%20commenter:Heptazhou)
+	In-memory tabular data in Julia
+	-	[#3494](https://github.com/JuliaData/DataFrames.jl/issues/3494)
+		Occasional `ConcurrencyViolationError` on Julia v1.12
 :::
 
 ::: details JuliaDocs {open}
@@ -89,7 +96,7 @@
 		Update docs for versioned manifest
 :::
 
-::: details JuliaPhysics <!-- {open} -->
+::: details JuliaPhysics {open hidden}
 +	[Unitful.jl](https://github.com/JuliaPhysics/Unitful.jl/issues?q=author:Heptazhou%20OR%20commenter:Heptazhou)
 	Physical quantities with arbitrary units
 	-	[#815](https://github.com/JuliaPhysics/Unitful.jl/issues/815)
@@ -139,12 +146,17 @@
 		imagemagick-lean: fix url & update to v7.1.2-8
 	-	[#8139](https://github.com/ScoopInstaller/Main/pull/8139)
 		julia: fix checkver & update to v1.12.6
++	[Scoop](https://github.com/ScoopInstaller/Scoop/issues?q=author:Heptazhou%20OR%20commenter:Heptazhou)
+	-	[#6873](https://github.com/ScoopInstaller/Scoop/pull/6873)
+		Fix `checkver.ps1`
 +	[Versions](https://github.com/ScoopInstaller/Versions/issues?q=author:Heptazhou%20OR%20commenter:Heptazhou)
 	A Scoop bucket for alternative versions of apps.
 	-	[#2291](https://github.com/ScoopInstaller/Versions/pull/2291)
 		mingw-winlibs-*: fix manifests
 	-	[#2922](https://github.com/ScoopInstaller/Versions/pull/2922)
 		julia-*: fix checkver & update to latest
+	-	[#3197](https://github.com/ScoopInstaller/Versions/pull/3197)
+		julia-rc: win32 EOL for Julia v1.14+
 :::
 
 ::: details the1812 <!-- {open} -->
